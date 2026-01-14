@@ -1,0 +1,78 @@
+# draft.yaml (Laravel Shift Blueprint)
+# Proizvodnja parketa
+
+models:
+  User:
+    ime_prezime: string
+    broj_telefona: string nullable
+    email: string unique
+    name: string unique
+    password: string
+    role: enum:admin,kupac,magacioner,vozac
+
+  Parket:
+    vrsta_drveta: string
+    klasa_parketa: enum:A,B,C
+    boja: string
+    vrsta: string
+
+  Zaliha:
+    parket_id: id foreign:parkets
+    kolicina: decimal:10,2 default:0
+
+  Evidencija:
+    radnik_id: id foreign:users
+    zaliha_id: id foreign:zalihas
+    vreme_azuriranja: datetime
+
+  Porudzbina:
+    zaliha_id: id foreign:zalihas
+    kupac_id: id foreign:users
+    vozac_id: id foreign:users nullable
+    status: enum:kreirana,potvrdjena,u_transportu,isporucena,neuspesna,otkazana default:kreirana
+    adresa_isporuke: string
+    porucena_kolicina: decimal:10,2
+
+  Azuriranje:
+    parket_id: id foreign:parkets
+    vlasnik_id: id foreign:users
+    polje: string
+    stara_vrednost: string nullable
+    nova_vrednost: string nullable
+    vreme_azuriranja: datetime
+
+relationships:
+  Parket:
+    hasOne: Zaliha
+    hasMany: Azuriranje
+
+  Zaliha:
+    belongsTo: Parket
+    hasMany: Evidencija, Porudzbina
+
+  Evidencija:
+    belongsTo: Zaliha, User:radnik_id
+
+  Porudzbina:
+    belongsTo: Zaliha, User:kupac_id, User:vozac_id
+
+  Azuriranje:
+    belongsTo: Parket, User:vlasnik_id
+
+controllers:
+  ParketController:
+    resource: web
+  ZalihaController:
+    resource: web
+  PorudzbinaController:
+    resource: web
+  EvidencijaController:
+    resource: web
+  AzuriranjeController:
+    resource: web
+
+seeders:
+  - UserSeeder
+  - ParketSeeder
+  - ZalihaSeeder
+  - PorudzbinaSeeder

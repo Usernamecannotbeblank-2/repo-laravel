@@ -1,0 +1,69 @@
+created:
+    - app/Http/Controllers/ParketController.php
+    - app/Http/Controllers/ZalihaController.php
+    - app/Http/Controllers/PorudzbinaController.php
+    - app/Http/Controllers/EvidencijaController.php
+    - app/Http/Controllers/AzuriranjeController.php
+    - database/factories/UserFactory.php
+    - database/factories/ParketFactory.php
+    - database/factories/ZalihaFactory.php
+    - database/factories/EvidencijaFactory.php
+    - database/factories/PorudzbinaFactory.php
+    - database/factories/AzuriranjeFactory.php
+    - database/migrations/2026_01_09_205410_create_users_table.php
+    - database/migrations/2026_01_09_205411_create_parkets_table.php
+    - database/migrations/2026_01_09_205412_create_zalihas_table.php
+    - database/migrations/2026_01_09_205413_create_evidencijas_table.php
+    - database/migrations/2026_01_09_205414_create_porudzbinas_table.php
+    - database/migrations/2026_01_09_205415_create_azuriranjes_table.php
+    - app/Models/User.php
+    - app/Models/Parket.php
+    - app/Models/Zaliha.php
+    - app/Models/Evidencija.php
+    - app/Models/Porudzbina.php
+    - app/Models/Azuriranje.php
+    - database/seeders/UserSeederParketSeederZalihaSeederPorudzbinaSeederSeeder.php
+    - tests/Feature/Http/Controllers/ParketControllerTest.php
+    - tests/Feature/Http/Controllers/ZalihaControllerTest.php
+    - tests/Feature/Http/Controllers/PorudzbinaControllerTest.php
+    - tests/Feature/Http/Controllers/EvidencijaControllerTest.php
+    - tests/Feature/Http/Controllers/AzuriranjeControllerTest.php
+    - app/Http/Requests/ParketStoreRequest.php
+    - app/Http/Requests/ParketUpdateRequest.php
+    - app/Http/Requests/ZalihaStoreRequest.php
+    - app/Http/Requests/ZalihaUpdateRequest.php
+    - app/Http/Requests/PorudzbinaStoreRequest.php
+    - app/Http/Requests/PorudzbinaUpdateRequest.php
+    - app/Http/Requests/EvidencijaStoreRequest.php
+    - app/Http/Requests/EvidencijaUpdateRequest.php
+    - app/Http/Requests/AzuriranjeStoreRequest.php
+    - app/Http/Requests/AzuriranjeUpdateRequest.php
+    - resources/views/parket/index.blade.php
+    - resources/views/parket/create.blade.php
+    - resources/views/parket/show.blade.php
+    - resources/views/parket/edit.blade.php
+    - resources/views/zaliha/index.blade.php
+    - resources/views/zaliha/create.blade.php
+    - resources/views/zaliha/show.blade.php
+    - resources/views/zaliha/edit.blade.php
+    - resources/views/porudzbina/index.blade.php
+    - resources/views/porudzbina/create.blade.php
+    - resources/views/porudzbina/show.blade.php
+    - resources/views/porudzbina/edit.blade.php
+    - resources/views/evidencija/index.blade.php
+    - resources/views/evidencija/create.blade.php
+    - resources/views/evidencija/show.blade.php
+    - resources/views/evidencija/edit.blade.php
+    - resources/views/azuriranje/index.blade.php
+    - resources/views/azuriranje/create.blade.php
+    - resources/views/azuriranje/show.blade.php
+    - resources/views/azuriranje/edit.blade.php
+updated:
+    - routes/web.php
+models:
+    User: { ime_prezime: string, broj_telefona: 'string nullable', email: 'string unique', name: 'string unique', password: string, role: 'enum:admin,kupac,magacioner,vozac' }
+    Parket: { vrsta_drveta: string, klasa_parketa: 'enum:A,B,C', boja: string, vrsta: string }
+    Zaliha: { parket_id: 'id foreign:parkets', kolicina: 'decimal:10,2 default:0' }
+    Evidencija: { radnik_id: 'id foreign:users', zaliha_id: 'id foreign:zalihas', vreme_azuriranja: datetime }
+    Porudzbina: { zaliha_id: 'id foreign:zalihas', kupac_id: 'id foreign:users', vozac_id: 'id foreign:users nullable', status: 'enum:kreirana,potvrdjena,u_transportu,isporucena,neuspesna,otkazana default:kreirana', adresa_isporuke: string, porucena_kolicina: 'decimal:10,2' }
+    Azuriranje: { parket_id: 'id foreign:parkets', vlasnik_id: 'id foreign:users', polje: string, stara_vrednost: 'string nullable', nova_vrednost: 'string nullable', vreme_azuriranja: datetime }

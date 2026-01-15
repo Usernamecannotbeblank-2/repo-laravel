@@ -28,7 +28,6 @@ final class ParketControllerTest extends TestCase
         $response->assertViewHas('parkets', $parkets);
     }
 
-
     #[Test]
     public function create_displays_view(): void
     {
@@ -37,7 +36,6 @@ final class ParketControllerTest extends TestCase
         $response->assertOk();
         $response->assertViewIs('parket.create');
     }
-
 
     #[Test]
     public function store_uses_form_request_validation(): void
@@ -77,7 +75,6 @@ final class ParketControllerTest extends TestCase
         $response->assertSessionHas('parket.id', $parket->id);
     }
 
-
     #[Test]
     public function show_displays_view(): void
     {
@@ -90,7 +87,6 @@ final class ParketControllerTest extends TestCase
         $response->assertViewHas('parket', $parket);
     }
 
-
     #[Test]
     public function edit_displays_view(): void
     {
@@ -102,7 +98,6 @@ final class ParketControllerTest extends TestCase
         $response->assertViewIs('parket.edit');
         $response->assertViewHas('parket', $parket);
     }
-
 
     #[Test]
     public function update_uses_form_request_validation(): void
@@ -140,7 +135,6 @@ final class ParketControllerTest extends TestCase
         $this->assertEquals($boja, $parket->boja);
         $this->assertEquals($vrsta, $parket->vrsta);
     }
-
 
     #[Test]
     public function destroy_deletes_and_redirects(): void

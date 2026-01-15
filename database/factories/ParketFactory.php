@@ -13,10 +13,10 @@ class ParketFactory extends Factory
     {
         return [
             'vrsta_drveta' => fake()->word(),
-            'klasa_parketa' => fake()->randomElement(["A","B","C"]),
+            'klasa_parketa' => fake()->randomElement(['A', 'B', 'C']),
             'boja' => fake()->word(),
             'vrsta' => fake()->word(),
-            'cena_po_m2' =>fake()->randomFloat(2, 10, 9999),
+            'cena_po_m2' => fake()->randomFloat(2, 10, 9999),
         ];
     }
 }

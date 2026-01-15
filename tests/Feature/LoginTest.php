@@ -27,7 +27,7 @@ class LoginTest extends TestCase
 
         // Proveri da je preusmeren na admin_users rutu
         $response->assertRedirect('/admin/users');
-        
+
         // Proveri da je korisnik ulogovan
         $this->assertAuthenticated();
     }
@@ -52,7 +52,7 @@ class LoginTest extends TestCase
 
         // Proveri da je preusmeren na home
         $response->assertRedirect('/');
-        
+
         // Proveri da je korisnik ulogovan
         $this->assertAuthenticated();
     }
@@ -98,7 +98,7 @@ class LoginTest extends TestCase
 
         // Proveri da nije ulogovan
         $this->assertGuest();
-        
+
         // Proveri da postoji validacijska greška
         $response->assertSessionHasErrors('email');
     }
@@ -120,7 +120,7 @@ class LoginTest extends TestCase
 
         // Proveri da je odjavljlen
         $this->assertGuest();
-        
+
         // Proveri da je preusmeren na home
         $response->assertRedirect('/');
     }

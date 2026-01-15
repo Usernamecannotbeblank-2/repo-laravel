@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers;
 
-
-
 use App\Http\Requests\PorudzbinaStoreRequest;
 use App\Http\Requests\PorudzbinaUpdateRequest;
 use App\Http\Requests\VozacPreuzmiRequest;
@@ -21,6 +19,7 @@ class PorudzbinaController extends Controller
             abort(401);
         }
         $porudzbinas = auth()->user()->porudzbinas;
+
         return view('porudzbina.kupac', [
             'porudzbinas' => $porudzbinas,
         ]);
@@ -32,6 +31,7 @@ class PorudzbinaController extends Controller
             abort(401);
         }
         $isporuke = auth()->user()->isporuke;
+
         return view('porudzbina.vozac', [
             'porudzbinas' => $isporuke,
         ]);
@@ -52,7 +52,6 @@ class PorudzbinaController extends Controller
         if (auth()->user()->role !== 'vozac' && auth()->user()->role !== 'admin') {
             abort(401);
         }
-        
 
         $porudzbinas = Porudzbina::whereNull('vozac_id')->get();
 
@@ -63,18 +62,16 @@ class PorudzbinaController extends Controller
 
     public function vozac_update(VozacPreuzmiRequest $request, Porudzbina $porudzbina): RedirectResponse
     {
-        
 
         $data = $request->validated();
 
-        
         $data['vozac_id'] = auth()->user()->id;
 
         $porudzbina->update([
             'vozac_id' => $data['vozac_id'],
-            'status' => $data['status']
+            'status' => $data['status'],
         ]);
-        
+
         $request->session()->flash('porudzbina.id', $porudzbina->id);
 
         return redirect()->route('porudzbine_vozaca');
@@ -83,12 +80,13 @@ class PorudzbinaController extends Controller
     public function createe(Request $request, $id): View
     {
         $parket = Parket::findOrFail($id);
+
         return view('porudzbina.create', ['parket' => $parket]);
     }
 
     public function store(PorudzbinaStoreRequest $request): RedirectResponse
     {
-        
+
         $data = $request->validated();
 
         $data['kupac_id'] = auth()->user()->id;
@@ -140,6 +138,7 @@ class PorudzbinaController extends Controller
             abort(401);
         }
         $porudzbinas = Porudzbina::with('zaliha', 'kupac', 'vozac')->get();
+
         return view('admin.porudzbinas_index', ['porudzbinas' => $porudzbinas]);
     }
 }

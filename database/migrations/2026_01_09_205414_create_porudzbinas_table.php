@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('zaliha_id')->constrained();
             $table->foreignId('kupac_id')->constrained('users');
             $table->foreignId('vozac_id')->nullable()->constrained('users');
-            $table->enum('status', ["kreirana","u_transportu","isporucena","neuspesna"])->default('kreirana');
+            $table->enum('status', ['kreirana', 'u_transportu', 'isporucena', 'neuspesna'])->default('kreirana');
             $table->string('adresa_isporuke');
             $table->decimal('porucena_kolicina', 10, 2);
             $table->timestamps();

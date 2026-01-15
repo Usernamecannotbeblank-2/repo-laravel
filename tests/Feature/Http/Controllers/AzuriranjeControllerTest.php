@@ -31,7 +31,6 @@ final class AzuriranjeControllerTest extends TestCase
         $response->assertViewHas('azuriranjes', $azuriranjes);
     }
 
-
     #[Test]
     public function create_displays_view(): void
     {
@@ -40,7 +39,6 @@ final class AzuriranjeControllerTest extends TestCase
         $response->assertOk();
         $response->assertViewIs('azuriranje.create');
     }
-
 
     #[Test]
     public function store_uses_form_request_validation(): void
@@ -80,7 +78,6 @@ final class AzuriranjeControllerTest extends TestCase
         $response->assertSessionHas('azuriranje.id', $azuriranje->id);
     }
 
-
     #[Test]
     public function show_displays_view(): void
     {
@@ -93,7 +90,6 @@ final class AzuriranjeControllerTest extends TestCase
         $response->assertViewHas('azuriranje', $azuriranje);
     }
 
-
     #[Test]
     public function edit_displays_view(): void
     {
@@ -105,7 +101,6 @@ final class AzuriranjeControllerTest extends TestCase
         $response->assertViewIs('azuriranje.edit');
         $response->assertViewHas('azuriranje', $azuriranje);
     }
-
 
     #[Test]
     public function update_uses_form_request_validation(): void
@@ -143,7 +138,6 @@ final class AzuriranjeControllerTest extends TestCase
         $this->assertEquals($polje, $azuriranje->polje);
         $this->assertEquals($vreme_azuriranja, $azuriranje->vreme_azuriranja);
     }
-
 
     #[Test]
     public function destroy_deletes_and_redirects(): void

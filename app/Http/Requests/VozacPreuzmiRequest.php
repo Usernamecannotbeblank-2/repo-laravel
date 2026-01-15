@@ -22,7 +22,7 @@ class VozacPreuzmiRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'status' => ['required', 'in:potvrdjena,u_transportu,isporucena,neuspesna,otkazana']
+            'status' => ['required', 'in:potvrdjena,u_transportu,isporucena,neuspesna,otkazana'],
         ];
     }
 }

@@ -29,7 +29,6 @@ final class ZalihaControllerTest extends TestCase
         $response->assertViewHas('zalihas', $zalihas);
     }
 
-
     #[Test]
     public function create_displays_view(): void
     {
@@ -38,7 +37,6 @@ final class ZalihaControllerTest extends TestCase
         $response->assertOk();
         $response->assertViewIs('zaliha.create');
     }
-
 
     #[Test]
     public function store_uses_form_request_validation(): void
@@ -72,7 +70,6 @@ final class ZalihaControllerTest extends TestCase
         $response->assertSessionHas('zaliha.id', $zaliha->id);
     }
 
-
     #[Test]
     public function show_displays_view(): void
     {
@@ -85,7 +82,6 @@ final class ZalihaControllerTest extends TestCase
         $response->assertViewHas('zaliha', $zaliha);
     }
 
-
     #[Test]
     public function edit_displays_view(): void
     {
@@ -97,7 +93,6 @@ final class ZalihaControllerTest extends TestCase
         $response->assertViewIs('zaliha.edit');
         $response->assertViewHas('zaliha', $zaliha);
     }
-
 
     #[Test]
     public function update_uses_form_request_validation(): void
@@ -129,7 +124,6 @@ final class ZalihaControllerTest extends TestCase
         $this->assertEquals($parket->id, $zaliha->parket_id);
         $this->assertEquals($kolicina, $zaliha->kolicina);
     }
-
 
     #[Test]
     public function destroy_deletes_and_redirects(): void

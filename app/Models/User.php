@@ -2,9 +2,7 @@
 
 namespace App\Models;
 
-use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
@@ -48,18 +46,21 @@ class User extends Authenticatable
 
     public function porudzbinas()
     {
-        return $this->hasMany(Porudzbina::class, "kupac_id");
+        return $this->hasMany(Porudzbina::class, 'kupac_id');
     }
+
     public function isporuke()
     {
-        return $this->hasMany(Porudzbina::class, "vozac_id");
+        return $this->hasMany(Porudzbina::class, 'vozac_id');
     }
+
     public function evidencijas()
     {
-        return $this->hasMany(Evidencija::class, "radnik_id");
+        return $this->hasMany(Evidencija::class, 'radnik_id');
     }
+
     public function azuriranjes()
     {
-        return $this->hasMany(Azuriranje::class, "vlasnik_id");
+        return $this->hasMany(Azuriranje::class, 'vlasnik_id');
     }
 }

@@ -69,6 +69,7 @@ class ProfileController extends Controller
             abort(401);
         }
         $users = User::all();
+
         return view('admin.users_index', ['users' => $users]);
     }
 
@@ -77,6 +78,7 @@ class ProfileController extends Controller
         if (auth()->user()->role !== 'admin') {
             abort(401);
         }
+
         return view('admin.users_create');
     }
 
@@ -88,6 +90,7 @@ class ProfileController extends Controller
         $validated = $request->validated();
         $validated['password'] = bcrypt($validated['password']);
         User::create($validated);
+
         return redirect()->route('admin_users');
     }
 
@@ -96,6 +99,7 @@ class ProfileController extends Controller
         if (auth()->user()->role !== 'admin') {
             abort(401);
         }
+
         return view('admin.users_edit', ['user' => $user]);
     }
 
@@ -111,6 +115,7 @@ class ProfileController extends Controller
             unset($validated['password']);
         }
         $user->update($validated);
+
         return redirect()->route('admin_users');
     }
 
@@ -120,6 +125,7 @@ class ProfileController extends Controller
             abort(401);
         }
         $user->delete();
+
         return redirect()->route('admin_users');
     }
 }

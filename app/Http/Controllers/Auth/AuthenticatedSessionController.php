@@ -27,14 +27,13 @@ class AuthenticatedSessionController extends Controller
         $request->authenticate();
 
         $request->session()->regenerate();
-        
-        if(auth()->user()->role === 'admin'){
+
+        if (auth()->user()->role === 'admin') {
             return redirect()->route('admin_users');
-        }
-        else if(auth()->user()->role === 'vozac'){
+        } elseif (auth()->user()->role === 'vozac') {
             return redirect()->route('porudzbine_vozaca');
         }
-        
+
         return redirect('/');
     }
 
@@ -48,7 +47,7 @@ class AuthenticatedSessionController extends Controller
         $request->session()->invalidate();
 
         $request->session()->regenerateToken();
-        
+
         return redirect('/');
     }
 }

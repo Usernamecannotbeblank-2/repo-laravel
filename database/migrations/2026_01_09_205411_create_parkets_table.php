@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('parkets', function (Blueprint $table) {
             $table->id();
             $table->string('vrsta_drveta');
-            $table->enum('klasa_parketa', ["A","B","C"]);
+            $table->enum('klasa_parketa', ['A', 'B', 'C']);
             $table->string('boja');
             $table->string('vrsta');
             $table->decimal('cena_po_m2', 10, 2);

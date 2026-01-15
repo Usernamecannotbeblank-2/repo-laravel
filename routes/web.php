@@ -61,5 +61,4 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/porudzbinas', [PorudzbinaController::class, 'admin_index'])->name('admin_porudzbinas');
 });
 
-
 require __DIR__.'/auth.php';

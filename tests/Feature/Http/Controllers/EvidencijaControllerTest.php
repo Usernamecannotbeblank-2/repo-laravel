@@ -31,7 +31,6 @@ final class EvidencijaControllerTest extends TestCase
         $response->assertViewHas('evidencijas', $evidencijas);
     }
 
-
     #[Test]
     public function create_displays_view(): void
     {
@@ -40,7 +39,6 @@ final class EvidencijaControllerTest extends TestCase
         $response->assertOk();
         $response->assertViewIs('evidencija.create');
     }
-
 
     #[Test]
     public function store_uses_form_request_validation(): void
@@ -77,7 +75,6 @@ final class EvidencijaControllerTest extends TestCase
         $response->assertSessionHas('evidencija.id', $evidencija->id);
     }
 
-
     #[Test]
     public function show_displays_view(): void
     {
@@ -90,7 +87,6 @@ final class EvidencijaControllerTest extends TestCase
         $response->assertViewHas('evidencija', $evidencija);
     }
 
-
     #[Test]
     public function edit_displays_view(): void
     {
@@ -102,7 +98,6 @@ final class EvidencijaControllerTest extends TestCase
         $response->assertViewIs('evidencija.edit');
         $response->assertViewHas('evidencija', $evidencija);
     }
-
 
     #[Test]
     public function update_uses_form_request_validation(): void
@@ -137,7 +132,6 @@ final class EvidencijaControllerTest extends TestCase
         $this->assertEquals($zaliha->id, $evidencija->zaliha_id);
         $this->assertEquals($vreme_azuriranja, $evidencija->vreme_azuriranja);
     }
-
 
     #[Test]
     public function destroy_deletes_and_redirects(): void

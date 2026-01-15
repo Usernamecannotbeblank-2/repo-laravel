@@ -72,6 +72,7 @@ class ZalihaController extends Controller
             abort(401);
         }
         $zalihas = Zaliha::with('parket')->get();
+
         return view('admin.zalihas_index', ['zalihas' => $zalihas]);
     }
 }

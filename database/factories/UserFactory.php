@@ -17,7 +17,7 @@ class UserFactory extends Factory
             'email' => fake()->safeEmail(),
             'name' => fake()->name(),
             'password' => fake()->password(),
-            'role' => fake()->randomElement(["admin","kupac","magacioner","vozac"]),
+            'role' => fake()->randomElement(['admin', 'kupac', 'magacioner', 'vozac']),
         ];
     }
 }

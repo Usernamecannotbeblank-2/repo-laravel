@@ -73,6 +73,7 @@ class ParketController extends Controller
             abort(401);
         }
         $parkets = Parket::all();
+
         return view('admin.parkets_index', ['parkets' => $parkets]);
     }
 
@@ -81,6 +82,7 @@ class ParketController extends Controller
         if (auth()->user()->role !== 'admin') {
             abort(401);
         }
+
         return view('admin.parkets_create');
     }
 
@@ -90,6 +92,7 @@ class ParketController extends Controller
             abort(401);
         }
         Parket::create($request->validated());
+
         return redirect()->route('admin_parkets');
     }
 
@@ -98,6 +101,7 @@ class ParketController extends Controller
         if (auth()->user()->role !== 'admin') {
             abort(401);
         }
+
         return view('admin.parkets_edit', ['parket' => $parket]);
     }
 
@@ -107,6 +111,7 @@ class ParketController extends Controller
             abort(401);
         }
         $parket->update($request->validated());
+
         return redirect()->route('admin_parkets');
     }
 
@@ -117,6 +122,7 @@ class ParketController extends Controller
         }
         Zaliha::where('parket_id', $parket->id)->delete();
         $parket->delete();
+
         return redirect()->route('admin_parkets');
     }
 }

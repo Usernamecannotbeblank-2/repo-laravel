@@ -17,7 +17,7 @@ class PorudzbinaFactory extends Factory
             'zaliha_id' => Zaliha::factory(),
             'kupac_id' => User::factory(),
             'vozac_id' => User::factory(),
-            'status' => fake()->randomElement(["kreirana","potvrdjena","u_transportu","isporucena","neuspesna","otkazana"]),
+            'status' => fake()->randomElement(['kreirana', 'potvrdjena', 'u_transportu', 'isporucena', 'neuspesna', 'otkazana']),
             'adresa_isporuke' => fake()->word(),
             'porucena_kolicina' => fake()->randomFloat(2, 0, 99999999.99),
         ];

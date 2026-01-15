@@ -2,12 +2,12 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use App\Models\Parket;
-use App\Models\Zaliha;
-use App\Models\Porudzbina;
-use App\Models\Evidencija;
 use App\Models\Azuriranje;
+use App\Models\Evidencija;
+use App\Models\Parket;
+use App\Models\Porudzbina;
+use App\Models\User;
+use App\Models\Zaliha;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        
+
         User::factory()->create([
             'name' => 'admin',
             'email' => 'admin@example.com',
@@ -30,7 +30,6 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('password'),
         ]);
 
-        
         User::factory()->create([
             'name' => 'kupac',
             'email' => 'kupac@example.com',
@@ -40,7 +39,6 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('password'),
         ]);
 
-       
         User::factory()->create([
             'name' => 'vozac',
             'email' => 'vozac@example.com',
@@ -50,7 +48,6 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('password'),
         ]);
 
-        
         User::factory()->create([
             'name' => 'magacioner',
             'email' => 'magacioner@example.com',
@@ -80,7 +77,7 @@ class DatabaseSeeder extends Seeder
                 'zaliha_id' => $zaliha->id,
                 'kupac_id' => $kupac->id,
                 'vozac_id' => $vozac->id,
-                'status' => fake()->randomElement(["kreirana","u_transportu","isporucena","neuspesna"]),
+                'status' => fake()->randomElement(['kreirana', 'u_transportu', 'isporucena', 'neuspesna']),
                 'adresa_isporuke' => fake()->address(),
                 'porucena_kolicina' => fake()->randomFloat(2, 1, 100),
             ]);

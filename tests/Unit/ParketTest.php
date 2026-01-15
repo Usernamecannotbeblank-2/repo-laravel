@@ -4,8 +4,6 @@ namespace Tests\Unit;
 
 use App\Models\Parket;
 use App\Models\Zaliha;
-use App\Models\Azuriranje;
-use PHPUnit\Framework\TestCase;
 use Tests\TestCase as BaseTestCase;
 
 class ParketTest extends BaseTestCase

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('name')->unique();
             $table->string('password');
             $table->rememberToken();
-            $table->enum('role', ["admin","kupac","magacioner","vozac"]);
+            $table->enum('role', ['admin', 'kupac', 'magacioner', 'vozac']);
             $table->timestamps();
         });
 
